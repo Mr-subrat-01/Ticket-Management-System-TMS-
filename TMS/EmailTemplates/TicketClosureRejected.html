@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Ticket Closure Rejected</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { background-color: #ffffff; border-radius: 6px; padding: 20px; max-width: 600px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h2 { color: #c0392b; margin-bottom: 10px; }
+        p { font-size: 14px; color: #444444; margin: 6px 0; }
+        .highlight { background-color: #fdecea; border-left: 4px solid #c0392b; padding: 10px; margin: 15px 0; border-radius: 10px 0 0 10px; }
+        .btn { display: inline-block; background-color: #c0392b; color: #ffffff !important; text-decoration: none; padding: 10px 18px; border-radius: 5px; font-size: 14px; margin-top: 15px; }
+        .btn:hover { background-color: #a92e24; }
+        .footer { margin-top: 20px; font-size: 12px; color: #888888; border-top: 1px solid #e0e0e0; padding-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ticket Closure Rejected by Requester</h2>
+        <p>The requester has rejected the proposed closure for the following ticket. Please review the comment and take necessary action.</p>
+
+        <div class="highlight">
+            <p><strong>Ticket ID:</strong> #{{TicketId}}</p>
+            <p><strong>Title:</strong> {{Title}}</p>
+            <p><strong>Requester Comment:</strong><br/> {{ClosureNote}}</p>
+            <p><strong>Requester:</strong> {{Requester}}</p>
+            <p><strong>Assigned To:</strong> {{AssignedTo}}</p>
+        </div>
+
+        <p>
+            <a href="{{TicketUrl}}" class="btn">Open Ticket</a>
+        </p>
+
+        <div class="footer">
+            <p>Ticket Management System</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Manage Profile";
+}
+
+<div class="tms-board-menu">
+    <h2 class="fs-3" id="ticket-title">@ViewData["Title"]</h2>
+</div>
+
+<div class="tms-profile-container">
+    <div class="tms-profile-main">
+        <div class="tms-profile-header">
+            <div class="tms-avatar">
+                <span class="tms-avatar-icon" id="user-avtar"></span>
+            </div>
+            <div class="tms-profile-name user-fullname"></div>
+            <div class="tms-profile-role" id="user-role"></div>
+        </div>
+
+        <div class="tms-profile-content">
+            <div class="tms-profile-fields">
+                <div class="tms-profile-field">
+                    <div class="tms-field-icon"><i class="fa-solid fa-user"></i></div>
+                    <div class="tms-field-info">
+                        <div class="tms-profile-label">Full Name</div>
+                        <div class="tms-profile-value user-fullname"></div>
+                    </div>
+                </div>
+
+                <div class="tms-profile-field">
+                    <div class="tms-field-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="tms-field-info">
+                        <div class="tms-profile-label">Email Address</div>
+                        <div class="tms-profile-value" id="user-email"></div>
+                    </div>
+                </div>
+
+                <div class="tms-profile-field">
+                    <div class="tms-field-icon"><i class="fa-solid fa-mobile"></i></div>
+                    <div class="tms-field-info">
+                        <div class="tms-profile-label">Phone Number</div>
+                        <div class="tms-profile-value" id="user-phone"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tms-profile-actions">
+                <button class="tms-action-btn tms-btn-primary"   id="edit-profile-btn">
+                    <span class="tms-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                    Edit Profile
+                </button>
+                <button class="tms-action-btn tms-btn-secondary"  id="change-password-btn">
+                    <span class="tms-icon"><i class="fa-solid fa-lock"></i></span>
+                    Change Password
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="profileFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Update Profile</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="row g-3" id="profileOPForm">
+                    <input type="hidden" id="user_id" />
+                    <div class="col-6">
+                        <label for="full_name" class="form-label">Full Name</label><span class="text-danger">&nbsp;*</span>
+                        <input type="text" class="form-control" name="full_name" id="full_name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="col-6">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" pattern="[0-9]*" maxLength="10"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                               inputmode="numeric" class="form-control" name="phone" id="phone" placeholder="Enter Phone">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="tms-btn tms-submit-btn w-100" id="profile-update-btn">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="changePasswordFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Update Password</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="row g-3" id="changePasswordOPForm">
+                    <input type="hidden" id="user_id" />
+                    <div class="col-md-6" >
+                        <label for="password" class="form-label">New Password</label><span class="text-danger">&nbsp;*</span>
+                        <div class="input-group">
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Enter new password" required>
+                            <span class="input-group-text password-toggle" id="togglePassword">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6" >
+                        <label for="confirmPassword" class="form-label">Confirm Password</label><span class="text-danger">&nbsp;*</span>
+                        <div class="input-group">
+                            <input type="password" name="confirmPassword" id="confirmPassword" class="form-control" placeholder="Confirm password" required>
+                            <span class="input-group-text password-toggle" id="toggleConfirmPassword">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="tms-btn tms-submit-btn w-100" id="password-update-btn">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/profile.js"></script>
+}

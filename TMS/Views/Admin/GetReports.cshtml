@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Manage Reports";
+}
+
+<div class="tms-board-menu">
+    <h2>Manage Reports</h2>
+</div>
+<div class="tms-toggle-buttons">
+    <div class="tms-toggle-slider"></div>
+    <button class="tms-toggle-btn active" data-report="project"> <i class="fa-solid fa-diagram-project"></i> Project wise</button>
+    <button class="tms-toggle-btn" data-report="ticket"><i class="fa-solid fa-ticket"></i> Ticket wise</button>
+</div>
+<div class="tms-filters-section">
+    <div class="tms-date-filters">
+        <div class="tms-filter-group">
+            <label for="startDate">From Date</label>
+            <input type="date" id="fromDate" class="form-control" placeholder="Select Date" name="fromDate">
+        </div>
+        <div class="tms-filter-group">
+            <label for="endDate">To Date</label>
+            <input type="date" class="form-control" id="toDate" placeholder="Select Date" name="toDate">
+        </div>
+        <div class="tms-filter-group">
+            <button class="tms-btn tms-btn-primary" style="padding: 7px 10px;" id="load-report">
+                <i class="fa-solid fa-search"></i> Search
+            </button>
+        </div>
+        <div class="tms-filter-group position-relative" id="tmsActionDropdown">
+            <button class="tms-btn tms-btn-secondary" id="actionDropdownBtn">
+                Export
+            </button>
+            <div class="tms-dropdown-menu" id="actionDropdownMenu">
+                <button class="action-csv tms-dropdown-action-item" data-format="csv">
+                    <i class="fas fa-file-csv"></i> CSV
+                </button>
+                <button class="action-excel tms-dropdown-action-item" data-format="excel">
+                    <i class="fas fa-file-excel"></i> Excel
+                </button>
+                <button class=" action-pdf  tms-dropdown-action-item" data-format="pdf">
+                    <i class="fas fa-file-pdf"></i> PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="report-sections">
+    <div id="project-report" class="report-content active">
+        <div class="report-header">
+            <h2 class="report-title">Project Summary Report</h2>
+        </div>
+            <div class="users-table table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Project Name</th>
+                            <th scope="col">Total Tickets</th>
+                            <th scope="col">Open Tickets</th>
+                            <th scope="col">In Progress Tickets</th>
+                            <th scope="col">Resolved Tickets</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectReportTableBody">
+                    </tbody>
+                </table>
+            </div>
+    </div>
+    <div id="ticket-report" class="report-content">
+        <div class="report-header">
+            <h2 class="report-title">Ticket Details Report</h2>
+        </div>
+            <div class="users-table table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Ticket ID</th>
+                            <th scope="col">Ticket Title</th>
+                            <th scope="col">Project Name</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketReportTableBody">
+                    </tbody>
+                </table>
+            </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/js/admin_reports.js"></script>
+}

@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Manage Tickets";
+}
+
+<div class="tms-board-menu">
+    <h2>Manage Tickets</h2>
+    <a asp-controller="Ticket" asp-action="NewTicket" class="tms-btn" id="project-add-btn">New Ticket</a>
+</div>
+
+<div class="users-table table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Ticket Number</th>
+                <th scope="col">Title</th>
+                <th scope="col">Project Name</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Status</th>
+                <th scope="col">Created At</th>
+            </tr>
+        </thead>
+        <tbody id="ticketsTableBody">
+
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/user_tickets.js" asp-append-version="true"></script>
+}

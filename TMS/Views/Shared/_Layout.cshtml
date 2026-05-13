@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TMS</title>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/css/virtual-select.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header style="margin-top: 6rem;">
+      
+        <nav class="tms-navbar">
+            <div class="tms-navbar-container">
+                <a asp-area="" asp-controller="Account" asp-action="Index" class="tms-brand">
+                    <div class="tms-brand-logo">T</div>
+                    <span>TMS</span>
+                </a>
+                <div class="d-flex">
+                <ul class="tms-nav-menu" id="tmsNavMenu">
+                        @if (User.IsInRole(Roles.Admin))
+                        {
+                            <li class="tms-nav-item">
+                                <a class="tms-nav-link  @(Context.Request.Path.StartsWithSegments("/Admin/GetUsers") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetUsers">Users</a>
+                            </li>
+                            <li class="tms-nav-item">
+                                <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/Admin/GetProjects") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetProjects">Projects</a>
+                            </li>
+                            <li class="tms-nav-item">
+                                <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/Admin/GetTickets") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetTickets">Tickets</a>
+                            </li>
+                            <li class="tms-nav-item">
+                                <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/Admin/GetReports") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetReports">Reports</a>
+                            </li>
+                        }
+                        else if (User.IsInRole(Roles.ProjectManager))
+                        {
+                            <li class="tms-nav-item">
+                                <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/pm/GetTickets") ? "tms-active" : "")" asp-controller="pm" asp-action="GetTickets">Tickets</a>
+                            </li>
+                        }
+                        <div class="tms-mobile-user-section">
+                            <a asp-action="Profile"  asp-controller="Account" class="tms-mobile-user-item"><i class="fas fa-user"></i> Profile</a>
+                            <a class="tms-mobile-user-item" asp-action="Logout" class="dropdown-item" asp-controller="Account"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                </ul>
+                <div class="tms-auth-section">
+                    <div class="tms-user-dropdown">
+                        <button class="tms-user-trigger" id="userDropdownBtn">
+                            <div class="tms-user-avatar"><i class="fas fa-user"></i></div>
+                        </button>
+                        <div class="tms-dropdown-menu" id="userDropdownMenu">
+                                <a asp-action="Profile" asp-controller="Account" class="tms-dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <div class="tms-dropdown-divider"></div>
+                            <a class="tms-dropdown-item" asp-action="Logout" class="dropdown-item" asp-controller="Account"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <button class="tms-mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+   
+    <script>
+        var username = "@User.Identity?.Name";
+    </script>
+    <script src="~/jquery/jquery.min.js"></script>
+    <script src="~/bootstrap/js/popper.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/js/virtual-select.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <partial name="_Notification" />
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+    
+</body>
+</html>

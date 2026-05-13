@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Welcome @User.Identity?.Name (Business User)</h2>
+
+
+<div class="projects-section">
+    <div class="project-cards" id="project-cards">
+        @* <div class="project-card">
+            <h4>Project Alpha</h4>
+            <div class="row">
+                <div class="d-flex justify-content-around">
+                    <p>Open <br /> <span class="open-status">5</span></p>
+                    <p>In Progress <br/> <span class="inprogress-status">4</span></p>
+                    <p>Resolved <br /> <span class="resolved-status">10</span></p>
+                </div>
+            </div>
+        </div>  *@
+    </div>
+</div>
+@section Scripts{
+    <script src="~/js/user_dashboard.js"></script>
+}

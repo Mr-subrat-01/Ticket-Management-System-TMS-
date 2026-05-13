@@ -1,0 +1,89 @@
+﻿
+<div class="tms-board-menu">
+    <h2 id="project-title">@ViewData["Title"]</h2>
+    <button type="button" class="tms-btn" id="assign-user-btn">Assign</button>
+</div>
+<div class="row">
+    <div class="col">
+        <h3>Developers</h3>
+        <div class="users-table table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="devUserTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col">
+        <h3>Business Users</h3>
+        <div class="users-table table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bizUserTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="projectAssignForm" tabindex="-1" aria-labelledby="projectAssignFormLabel">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="projectAssignFormTitle">Assign Project : @ViewData["Title"]</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="row g-3" id="projectAssignOPForm">
+                    <input type="hidden" id="project_id" />
+                    <div class="col-md-12 d-flex flex-column">
+                        <label for="developerIds" class="form-label">Select Developers<span class="text-danger">&nbsp;*</span></label>
+                        <div  id="developerIds"></div>
+                    </div>
+                    <div class="col-md-12 d-flex flex-column">
+                        <label for="businessUserIds" class="form-label">Select Business Users</label>
+                        <div id="businessUserIds"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="tms-btn tms-submit-btn w-100" id="tms-submit-btn">Assign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="assignUserDeleteModal" tabindex="-1" aria-labelledby="assignUserDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Unassign User</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5>Are You Sure You want to unassign the user ?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="delete-btn-on-submit" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/js/pm_project_details.js"></script>
+}

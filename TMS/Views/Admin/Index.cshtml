@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+@* <h2>Welcome @User.Identity?.Name (Admin)</h2> *@
+<div class="navigation-links">
+    <a class="navigation-card" asp-controller="Admin" asp-action="GetUsers">Manage Users</a>    
+    <a class="navigation-card" asp-controller="Admin" asp-action="GetProjects">Manage Projects</a>    
+    <a class="navigation-card" asp-controller="Admin" asp-action="GetReports">Manage Reports</a>    
+</div>
+
+<div class="tms-stats-container">
+    <a asp-action="GetUsers" class="tms-stat-card col user">
+        <i class="fa-solid fa-users"></i>
+        <h3>Total Users</h3>
+        <strong id="total_users">0</strong>
+    </a>
+
+    <a asp-action="GetTickets" class="tms-stat-card col ticket">
+        <i class="fa-solid fa-ticket"></i>
+        <h3>Total Tickets</h3>
+        <strong id="total_tickets">0</strong>
+    </a>
+
+    <a asp-action="GetUsers" class="tms-stat-card col dev">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Total DEVs</h3>
+        <strong id="total_devs">0</strong>
+    </a>
+
+    <a asp-action="GetUsers" class="tms-stat-card col pm">
+        <i class="fa-solid fa-user-tie"></i>
+        <h3>Total PMs</h3>
+        <strong id="total_pms">0</strong>
+    </a>
+
+    <a asp-action="GetUsers" class="tms-stat-card col enduser">
+        <i class="fa-solid fa-user"></i>
+        <h3>Total End Users</h3>
+        <strong id="total_end_users">0</strong>
+    </a>
+
+    <a asp-action="GetProjects" class="tms-stat-card col project">
+        <i class="fa-solid fa-diagram-project"></i>
+        <h3>Total Projects</h3>
+        <strong id="total_projects">0</strong>
+    </a>
+</div>
+@section Scripts{
+    <script src="~/js/admin_dashbaord.js"></script>
+}

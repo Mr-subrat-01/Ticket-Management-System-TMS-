@@ -1,0 +1,248 @@
+﻿@{
+    var fullname = User.Identity?.Name?.ToString() ?? "";
+    var parts = fullname.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+    string username = parts.Length switch
+    {
+        0 => "",
+        1=> parts[0][0].ToString().ToUpper(),
+        _ => (parts[0][0].ToString()+parts[1][0].ToString()).ToUpper()
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ 
+    <title>@ViewBag.Title</title>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/css/virtual-select.min.css" rel="stylesheet" />
+    <link href="~/css/layout.css" rel="stylesheet" asp-append-version="true" />
+    @Html.Partial("_Favicons")
+</head>
+<body>
+    <div class="tms-loader">
+        <div class="tms-loader-spinner"></div>
+    </div>
+    <!-- Mobile Toggle Button -->
+    <button class="tms-mobile-toggle" onclick="toggleMobileSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Overlay for mobile -->
+    <div class="tms-overlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="tms-sidebar" id="tmsSidebar">
+        <!-- Header -->
+        <div class="tms-sidebar-header">
+            <div class="tms-logo">
+            </div>
+            <a asp-area="" asp-controller="Account" asp-action="Index" class="tms-brand">
+                <div class="tms-brand-logo">T</div>
+                <span class="tms-logo-text">TMS</span>
+            </a>
+            <button class="tms-toggle-btn-layout" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="tms-nav">
+            <div class="tms-nav-item">
+                <a href="/" class="tms-nav-link @( new[]{"/admin","/user/index","/pm/index","/dev/index"}.Contains(Context.Request.Path.ToString().ToLower()) ? "tms-active" : "")">
+                    <i class="fas fa-home"></i><span>Dashboard</span>
+                </a>
+            </div>
+            @if (User.IsInRole(Roles.Admin))
+            {
+                <div class="tms-nav-item">
+                    <a class="tms-nav-link  @(Context.Request.Path.StartsWithSegments("/Admin/GetUsers") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetUsers">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Users</span>
+                    </a>
+                </div>
+                <div class="tms-nav-item has-submenu">
+                    <a href="javascript:void(0)" class="tms-nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Manage Projects</span>
+                    </a>
+                    <div class="tms-submenu">
+                        <div class="tms-submenu-item">
+                            <a class="tms-submenu-link  @(Context.Request.Path.StartsWithSegments("/Admin/GetCategories") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetCategories">
+                                <i class="fas fa-tags"></i>
+                                <span>Categories</span>
+                            </a>
+                        </div>
+                        <div class="tms-submenu-item">
+                            <a class="tms-submenu-link  @(Context.Request.Path.StartsWithSegments("/Admin/GetSubCategories") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetSubCategories">
+                                <i class="fas fa-tag"></i>
+                                <span>SubCategories</span>
+                            </a>
+                        </div>
+                        <div class="tms-submenu-item">
+                            <a class="tms-submenu-link  @(Context.Request.Path.StartsWithSegments("/Admin/GetGroups") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetGroups">
+                                <i class="fa-solid fa-user-group"></i>
+                                <span>Departments</span>
+                            </a>
+                        </div>
+                        <div class="tms-submenu-item">
+                            <a class="tms-submenu-link @(Context.Request.Path.StartsWithSegments("/Admin/GetProjects") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetProjects">
+                                <i class="fas fa-folder-open"></i>
+                                <span>Projects</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="tms-nav-item">
+                    <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/Admin/GetTickets") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetTickets">
+                        <i class="fas fa-list-check"></i>
+                        <span>Manage Tickets</span>
+                    </a>
+                </div>
+                <div class="tms-nav-item">
+                    <a class ="tms-nav-link @(Context.Request.Path.StartsWithSegments("/Admin/GetReports") ? "tms-active" : "")" asp-controller="Admin" asp-action="GetReports">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Manage Reports</span>
+                    </a>
+                </div>
+            }
+            else if (User.IsInRole(Roles.ProjectManager))
+            {
+                <div class="tms-nav-item">
+                    <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/pm/GetTickets") ? "tms-active" : "")" asp-controller="pm" asp-action="GetTickets">
+                        <i class="fas fa-list-check"></i>
+                        <span>Tickets</span>
+                    </a>
+                </div>
+            }
+            else if (User.IsInRole(Roles.BusinessUser))
+            {
+                <div class="tms-nav-item">
+                    <a class="tms-nav-link @(Context.Request.Path.StartsWithSegments("/User/GetTickets") ? "tms-active" : "")" asp-controller="User" asp-action="GetTickets">
+                        <i class="fas fa-list-check"></i>
+                        <span>Tickets</span>
+                    </a>
+                </div>
+            }
+
+        </nav>
+        <!-- User Profile Section -->
+        <div class="tms-user-section">
+            <div class="tms-user-profile" onclick="toggleDropdown()">
+                <div class="tms-user-avatar">@username</div>
+                <div class="tms-user-info d-flex g-2 align-items-center">
+                    <div class="me-2">
+                        <div class="tms-user-name">@User.Identity?.Name?.ToString()</div>
+                        <div class="tms-user-role" style="font-size:0.7rem;white-space: nowrap;">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</div>
+                    </div>
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+
+                <!-- Dropdown Menu -->
+                <div class="tms-dropdown" id="tmsDropdown">
+                    <a  class="tms-dropdown-item" asp-action="Profile" asp-controller="Account" class="tms-dropdown-item">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <div class="tms-dropdown-divider"></div>
+                    <a asp-action="Logout" asp-controller="Account" class="tms-dropdown-item" style="color: var(--tms-danger);">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="tms-top-bar">
+        @* <div class="d-flex align-items-center">
+        </div> *@
+        <div class="input-group w-auto">
+            <input type="text" class="form-control tms-search-input" id="tms-search-input" name="tms-search-input" placeholder="Search..." />
+            <button class="tms-action-btn tms-btn-primary" id="tms-g-search-btn">Search</button>
+        </div>
+    </div>
+
+    <main role="main" class="pb-3 tms-main-content">
+        @RenderBody()
+    </main>
+      <script>
+        const sidebar = document.getElementById('tmsSidebar');
+        function updateSidebar() {
+            if (window.innerWidth < 769) {
+                sidebar.classList.remove('collapsed');
+            } else if (localStorage.getItem('tmsSidebarState') === 'collapsed') {
+                sidebar.classList.add('collapsed');
+            }
+        }
+        updateSidebar();
+        window.addEventListener('load', () => {
+            setTimeout(()=>{
+                document.body.classList.add('loaded');
+            },200);
+        });
+        // Update on resize
+        window.addEventListener('resize', updateSidebar);
+
+    </script>
+    <script>
+        var username = "@User.Identity?.Name";
+        var isDev = @User.IsInRole("Developer").ToString().ToLower();
+    </script>
+    <script src="~/jquery/jquery.min.js"></script>
+    <script src="~/bootstrap/js/popper.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/js/virtual-select.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/layout.js" asp-append-version="true"></script>
+    <partial name="_Notification" />
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+     <script>
+         let $tmsGSearchBtn = $('#tms-g-search-btn');
+         let $tmsSearchInput = $('#tms-search-input');
+
+           function fetchTicketsSearch(url) {
+            $.ajax({
+                url: url,
+                method: 'get',
+                contentType: 'application/json',
+                beforeSend: function () {
+                    $('.loader').css('display', 'flex');
+                },
+                success: function (response) {
+                    $('.loader').hide();
+                    if (response && response.data && response.data.ticketNumber) {
+                        window.location.href = '/ticket/index/' + response.data.ticketNumber;
+                    } else {
+                       showNotification('No data found','warning');
+                    }
+                },
+                error: function (err) {
+                    $('.loader').hide();
+                    console.log(err);
+                    showNotification("An error occurred. Please try again later.", "danger");
+                }
+            });
+        }
+        $tmsGSearchBtn.on('click',function(){
+            let searchTerm = $tmsSearchInput.val().trim();
+            if(searchTerm === ""){
+                showNotification("Please enter a ticket number.","warning");
+                return;
+            }
+            fetchTicketsSearch(`/tickets/${searchTerm}`);
+        });
+     </script>
+</body>
+</html>
