@@ -27,7 +27,7 @@ A multi-role ticket management platform built with ASP.NET Core and SQL Server.
 
 ### Setup
 1. Clone the repository
-   git clone https://github.com/yourusername/tms.git
+   git clone https://github.com/Mr-subrat-01/Ticket-Management-System-TMS-.git
 2. Update the connection string in appsettings.json
 3. Run database migrations
    dotnet ef database update
